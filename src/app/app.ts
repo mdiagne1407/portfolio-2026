@@ -114,7 +114,7 @@ export class App implements AfterViewInit, OnDestroy {
       description:
         "Application de gestion scolaire pour l'administration, les enseignants, les parents et les élèves. Mise en production avec un travail approfondi sur la sécurité et l'affichage mobile.",
       tags: ['PHP', 'MySQL', 'Bootstrap'],
-      url: 'https://samaecole.net',
+      url: 'https://samaecole.net/decouvrir',
       domain: 'samaecole.net',
       color: '#7A1F35',
       tint: '#F6E3C4',
