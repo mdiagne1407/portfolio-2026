@@ -1,395 +1,300 @@
-<div class="cursor-glow" id="cursorGlow"></div>
+<a class="skip-link" href="#chauffeur">Aller au contenu</a>
 
-<!-- NAV -->
-<nav id="navbar">
+<nav class="nav" aria-label="Navigation principale">
   <div class="nav-inner">
-    <a href="#" class="logo">
-      <div class="logo-mark">MD</div>
-      <span class="logo-text">Dev<span>.</span>Fullstack</span>
+    <a href="#depart" class="brand" (click)="closeMenu()">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="14" rx="3" /><path d="M3 10h18M7 17v3M17 17v3" /><circle cx="7.5" cy="13.5" r="1" /><circle cx="16.5" cy="13.5" r="1" /></svg>
+      <span>Ligne MD</span>
     </a>
-    <ul class="nav-links">
-      <li><a href="#about">À propos</a></li>
-      <li><a href="#expertises">Compétences</a></li>
-      <li><a href="#projets">Projets</a></li>
-      <li><a href="#contact" class="nav-cta">Contact</a></li>
+    <button
+      type="button"
+      class="menu-btn"
+      aria-controls="menu"
+      [attr.aria-expanded]="menuOpen()"
+      [attr.aria-label]="menuOpen() ? 'Fermer le menu' : 'Ouvrir le menu'"
+      (click)="toggleMenu()"
+    >
+      <span></span><span></span><span></span>
+    </button>
+    <ul id="menu" class="nav-links" [class.open]="menuOpen()">
+      <li><a href="#chauffeur" (click)="closeMenu()">Le chauffeur</a></li>
+      <li><a href="#trajet" (click)="closeMenu()">Le trajet</a></li>
+      <li><a href="#moteur" (click)="closeMenu()">Le moteur</a></li>
+      <li><a href="#destinations" (click)="closeMenu()">Les destinations</a></li>
+      <li><a href="#terminus" class="nav-stop" (click)="closeMenu()">Mayma arrêt</a></li>
     </ul>
-    <button class="mobile-nav-btn" id="menuBtn" aria-label="Menu">☰</button>
   </div>
-  <!-- Menu mobile -->
-  <ul class="mobile-menu" id="mobileMenu">
-    <li><a href="#about" class="menu-link">À propos</a></li>
-    <li><a href="#expertises" class="menu-link">Compétences</a></li>
-    <li><a href="#projets" class="menu-link">Projets</a></li>
-    <li><a href="#contact" class="nav-cta menu-link">Contact</a></li>
-  </ul>
 </nav>
 
-<!-- HERO -->
-<section class="hero" id="hero">
-  <div class="hero-bg">
-    <div class="blob blob-1"></div>
-    <div class="blob blob-2"></div>
-    <div class="blob blob-3"></div>
-    <div class="grid-overlay"></div>
-  </div>
-  <div class="hero-inner">
-    <div class="badge reveal">
-      <span class="badge-dot"></span>
-      🎓 Étudiant en 2ème Année — Informatique &amp; Gestion
-    </div>
-    <h1 class="reveal reveal-delay-1">
-      Développeur<br />
-      <span class="gradient">Fullstack &amp;<br />Gestionnaire.</span>
-    </h1>
-    <p class="hero-desc reveal reveal-delay-2">
-      Je transforme les besoins métiers en <strong>solutions numériques performantes</strong>. Ma
-      double compétence me permet d'aligner la technique sur les enjeux de
-      <strong>gestion d'entreprise</strong>.
-    </p>
-    <div class="hero-actions reveal reveal-delay-3">
-      <a href="#projets" class="btn-primary">Voir mes projets</a>
-      <a href="#contact" class="btn-ghost">Me contacter</a>
-    </div>
-    <div class="hero-stats reveal reveal-delay-4">
-      <div>
-        <div class="stat-num">2<span>+</span></div>
-        <div class="stat-label">Projets livrés</div>
-      </div>
-      <div>
-        <div class="stat-num">2<span>e</span></div>
-        <div class="stat-label">Année à l'ISI</div>
-      </div>
-      <div>
-        <div class="stat-num">4<span>+</span></div>
-        <div class="stat-label">Technologies</div>
-      </div>
-      <div>
-        <div class="stat-num" style="color: var(--emerald)">Open</div>
-        <div class="stat-label">Stage 2026</div>
+<header id="depart" class="hero">
+  <div class="bus">
+    <div class="board">
+      <span class="sr-only">Départ : Keur Massar. Destination : votre projet.</span>
+      <div class="board-track" aria-hidden="true">
+        <span>Départ · Keur Massar → Destination : votre projet ·</span>
+        <span>Départ · Keur Massar → Destination : votre projet ·</span>
       </div>
     </div>
-  </div>
-</section>
 
-<!-- ABOUT -->
-<section id="about">
-  <div class="section-wrap">
-    <div class="section-header reveal">
-      <div class="section-label">Qui suis-je</div>
-      <h2 class="section-title">À propos de moi</h2>
-      <div class="section-divider"><div class="line"></div></div>
+    <div class="bus-body">
+      <div class="hero-grid">
+        <div class="hero-text">
+          <p class="pill">3ème année Informatique &amp; Gestion · ISI Keur Massar</p>
+          <h1>Développeur Fullstack <span>&amp; Gestionnaire.</span></h1>
+          <p class="hero-desc">
+            Je transforme les besoins métiers en <strong>solutions numériques performantes</strong>.
+            Ma double compétence me permet d'aligner la technique sur les enjeux de
+            <strong>gestion d'entreprise</strong>.
+          </p>
+          <div class="hero-actions">
+            <a href="#chauffeur" class="btn-kanam">
+              Si kanam passe
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+            </a>
+            <a href="#terminus" class="btn-outline">Me contacter</a>
+          </div>
+        </div>
+
+        <div class="window">
+          <div class="window-flag" aria-hidden="true"><span></span><span></span><span></span></div>
+          <img src="photo1.jpeg" alt="Mamadou Diagne" width="810" height="1080" />
+        </div>
+      </div>
+
+      <ul class="plates">
+        @for (stat of stats; track stat.label) {
+          <li class="plate">
+            <span class="plate-sn" aria-hidden="true">SN</span>
+            <span class="plate-body">
+              <strong>{{ stat.value }}</strong>
+              <small>{{ stat.label }}</small>
+            </span>
+          </li>
+        }
+      </ul>
     </div>
+
+    <div class="paint" aria-hidden="true"></div>
+    <div class="chassis" aria-hidden="true">
+      <span class="wheel"></span>
+      <span class="wheel"></span>
+    </div>
+  </div>
+</header>
+<div class="asphalt" aria-hidden="true"></div>
+
+<main>
+  <section id="chauffeur" class="section">
+    <div class="stop reveal">
+      <span class="stop-sign" aria-hidden="true">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="14" rx="3" /><path d="M3 10h18M7 17v3M17 17v3" /><circle cx="7.5" cy="13.5" r="1" /><circle cx="16.5" cy="13.5" r="1" /></svg>
+      </span>
+      <div>
+        <p class="stop-num">Arrêt 01</p>
+        <h2>Le chauffeur</h2>
+        <p class="stop-sub">Qui suis-je</p>
+      </div>
+    </div>
+
     <div class="about-grid">
-      <div class="about-image-wrap reveal">
-        <div class="about-avatar">
-          <div class="avatar-grid"></div>
-          <div class="avatar-initials">MD</div>
-          <div class="avatar-glow"></div>
-        </div>
-        <div class="about-card">
-          <div class="about-card-icon">🎯</div>
-          <div class="about-card-text">
-            <strong>Stage recherché</strong>
-            Disponible — 2026
-          </div>
-        </div>
+      <div class="about-text reveal">
+        <p>
+          Bonjour ! Je suis <strong>Mamadou Diagne</strong>, étudiant en 3ème année à l'ISI Keur
+          Massar en Informatique de Gestion. Passionné par le code et les systèmes d'information, je
+          construis des solutions qui ont un <strong>impact réel</strong> pour les entreprises.
+        </p>
+        <p>
+          Ma particularité : je comprends à la fois le <strong>langage des développeurs</strong> et
+          celui des gestionnaires. Cette double casquette me permet de livrer des produits qui font
+          sens sur le plan technique <em>et</em> sur le plan métier.
+        </p>
+        <p>
+          Je suis actuellement à la recherche d'un <strong>stage</strong> pour mettre en pratique mes
+          compétences et continuer à progresser dans un environnement professionnel stimulant.
+        </p>
       </div>
-      <div class="about-content reveal reveal-delay-1">
-        <p>
-          Bonjour ! Je suis <strong>Mamadou Diagne</strong>, étudiant en 2ème année à l'ISI Dakar en
-          Informatique de Gestion. Passionné par le code et les systèmes d'information, je construis
-          des solutions qui ont un <strong>impact réel</strong> pour les entreprises.
-        </p>
-        <p>
-          Ma particularité : je comprends à la fois le
-          <strong>langage des développeurs</strong> et celui des gestionnaires. Cette double
-          casquette me permet de livrer des produits qui font sens sur le plan technique
-          <em>et</em> sur le plan métier.
-        </p>
-        <p>
-          Je suis actuellement à la recherche d'un <strong>stage</strong> pour mettre en pratique
-          mes compétences et continuer à progresser dans un environnement professionnel stimulant.
-        </p>
-        <div class="timeline">
-          <div class="timeline-item">
-            <div class="timeline-dot">🎓</div>
-            <div>
-              <div class="timeline-year">2025 → Présent</div>
-              <div class="timeline-role">2ème Année Informatique &amp; Gestion</div>
-              <div class="timeline-place">Institut Supérieur d'Informatique (ISI), Dakar</div>
-            </div>
+
+      <aside class="licence reveal" aria-label="Fiche du chauffeur">
+        <p class="licence-kicker">Permis de conduire</p>
+        <p class="licence-name">Mamadou Diagne</p>
+        <dl>
+          <div><dt>Ligne</dt><dd>Développeur Fullstack</dd></div>
+          <div><dt>Dépôt</dt><dd>ISI, Keur Massar</dd></div>
+          <div><dt>Statut</dt><dd><span class="badge-green">Stage recherché</span></dd></div>
+        </dl>
+      </aside>
+    </div>
+  </section>
+
+  <a class="kanam" href="#trajet">
+    <span class="kanam-line" aria-hidden="true"></span>
+    <span class="kanam-btn">
+      Si kanam passe
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+    </span>
+    <span class="kanam-label">Arrêt 02 : le trajet parcouru</span>
+    <span class="kanam-line" aria-hidden="true"></span>
+  </a>
+
+  <section id="trajet" class="section">
+    <div class="stop reveal">
+      <span class="stop-sign" aria-hidden="true">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="14" rx="3" /><path d="M3 10h18M7 17v3M17 17v3" /><circle cx="7.5" cy="13.5" r="1" /><circle cx="16.5" cy="13.5" r="1" /></svg>
+      </span>
+      <div>
+        <p class="stop-num">Arrêt 02</p>
+        <h2>Le trajet parcouru</h2>
+        <p class="stop-sub">Mon parcours, d'un arrêt à l'autre</p>
+      </div>
+    </div>
+
+    <ol class="road reveal">
+      @for (step of timeline; track step.period; let last = $last) {
+        <li class="road-stop" [class.current]="last">
+          <div class="road-lane" aria-hidden="true"><span class="road-dot"></span></div>
+          <div class="road-info">
+            <p class="road-year">{{ step.period }}</p>
+            <p class="road-role">{{ step.role }}</p>
+            <p class="road-place">{{ step.place }}</p>
+            @if (last) {
+              <span class="here">Vous êtes ici</span>
+            }
           </div>
-          <div class="timeline-item">
-            <div class="timeline-dot">🌐</div>
-            <div>
-              <div class="timeline-year">2025</div>
-              <div class="timeline-role">Site Vitrine — ITTsual</div>
-              <div class="timeline-place">
-                Développement &amp; mise en ligne pour une entreprise de transit sénégalaise
+        </li>
+      }
+    </ol>
+  </section>
+
+  <a class="kanam" href="#moteur">
+    <span class="kanam-line" aria-hidden="true"></span>
+    <span class="kanam-btn">
+      Si kanam passe
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+    </span>
+    <span class="kanam-label">Arrêt 03 : sous le capot</span>
+    <span class="kanam-line" aria-hidden="true"></span>
+  </a>
+
+  <section id="moteur" class="section">
+    <div class="stop reveal">
+      <span class="stop-sign" aria-hidden="true">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="14" rx="3" /><path d="M3 10h18M7 17v3M17 17v3" /><circle cx="7.5" cy="13.5" r="1" /><circle cx="16.5" cy="13.5" r="1" /></svg>
+      </span>
+      <div>
+        <p class="stop-num">Arrêt 03</p>
+        <h2>Sous le capot</h2>
+        <p class="stop-sub">Mon stack technique</p>
+      </div>
+    </div>
+
+    <div class="dash-grid">
+      @for (group of skills; track group.title) {
+        <article class="dash reveal">
+          <div class="dash-head">
+            <h3>{{ group.title }}</h3>
+            <span class="dash-led" aria-hidden="true"></span>
+          </div>
+          <p class="dash-desc">{{ group.description }}</p>
+          <ul class="chips">
+            @for (tag of group.tags; track tag) {
+              <li>{{ tag }}</li>
+            }
+          </ul>
+          <div class="gauges">
+            @for (level of group.levels; track level.name) {
+              <div class="gauge" role="img" [attr.aria-label]="level.name + ' : ' + level.value + ' %'">
+                <div class="gauge-ring" [style.--target]="level.value">
+                  <span aria-hidden="true">{{ level.value }}%</span>
+                </div>
+                <p aria-hidden="true">{{ level.name }}</p>
               </div>
-            </div>
+            }
           </div>
-          <div class="timeline-item">
-            <div class="timeline-dot">💻</div>
+        </article>
+      }
+    </div>
+  </section>
+
+  <a class="kanam" href="#destinations">
+    <span class="kanam-line" aria-hidden="true"></span>
+    <span class="kanam-btn">
+      Si kanam passe
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+    </span>
+    <span class="kanam-label">Arrêt 04 : les destinations</span>
+    <span class="kanam-line" aria-hidden="true"></span>
+  </a>
+
+  <section id="destinations" class="section">
+    <div class="stop reveal">
+      <span class="stop-sign" aria-hidden="true">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="14" rx="3" /><path d="M3 10h18M7 17v3M17 17v3" /><circle cx="7.5" cy="13.5" r="1" /><circle cx="16.5" cy="13.5" r="1" /></svg>
+      </span>
+      <div>
+        <p class="stop-num">Arrêt 04</p>
+        <h2>Les destinations</h2>
+        <p class="stop-sub">Mes projets en ligne</p>
+      </div>
+    </div>
+
+    <div class="tickets">
+      @for (project of projects; track project.name; let i = $index) {
+        <article class="ticket reveal" [style.--accent]="project.color" [style.--tint]="project.tint">
+          <div class="ticket-stub">
             <div>
-              <div class="timeline-year">2024 → 2025</div>
-              <div class="timeline-role">1ère Année Informatique &amp; Gestion</div>
-              <div class="timeline-place">
-                Université Catholique de l'Afrique de l'Ouest (UCAO), Dakar
-              </div>
+              <p class="ticket-kicker">Ticket · destination</p>
+              <p class="ticket-num">0{{ i + 1 }}</p>
             </div>
+            <p class="ticket-type">{{ project.type }} · {{ project.year }}</p>
           </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- SKILLS -->
-<section id="expertises">
-  <div class="section-wrap">
-    <div class="section-header reveal">
-      <div class="section-label">Mes compétences</div>
-      <h2 class="section-title">Stack technique</h2>
-      <div class="section-divider"><div class="line"></div></div>
-    </div>
-    <div class="skills-grid">
-      <!-- Frontend -->
-      <div class="skill-card indigo reveal">
-        <div class="skill-icon indigo">🎨</div>
-        <div class="skill-title">Frontend</div>
-        <div class="skill-desc">Interfaces modernes, réactives et accessibles.</div>
-        <div class="tech-tags">
-          <span class="tag indigo">Angular</span>
-          <span class="tag indigo">HTML5</span>
-          <span class="tag indigo">CSS3</span>
-          <span class="tag indigo">TypeScript</span>
-        </div>
-        <div class="skill-bars">
-          <div class="skill-bar-item">
-            <div class="skill-bar-header">
-              <span class="skill-bar-name">Angular</span>
-              <span class="skill-bar-pct">70%</span>
-            </div>
-            <div class="skill-bar-track">
-              <div class="skill-bar-fill indigo" data-width="70"></div>
-            </div>
-          </div>
-          <div class="skill-bar-item">
-            <div class="skill-bar-header">
-              <span class="skill-bar-name">HTML / CSS</span>
-              <span class="skill-bar-pct">85%</span>
-            </div>
-            <div class="skill-bar-track">
-              <div class="skill-bar-fill indigo" data-width="85"></div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Backend -->
-      <div class="skill-card blue reveal reveal-delay-1">
-        <div class="skill-icon blue">⚙️</div>
-        <div class="skill-title">Backend &amp; Data</div>
-        <div class="skill-desc">Logique métier robuste et architectures SQL optimisées.</div>
-        <div class="tech-tags">
-          <span class="tag blue">Java</span>
-          <span class="tag blue">PHP</span>
-          <span class="tag blue">SQL</span>
-          <span class="tag blue">MySQL</span>
-        </div>
-        <div class="skill-bars">
-          <div class="skill-bar-item">
-            <div class="skill-bar-header">
-              <span class="skill-bar-name">Java</span>
-              <span class="skill-bar-pct">75%</span>
-            </div>
-            <div class="skill-bar-track">
-              <div class="skill-bar-fill blue" data-width="75"></div>
-            </div>
-          </div>
-          <div class="skill-bar-item">
-            <div class="skill-bar-header">
-              <span class="skill-bar-name">SQL / MySQL</span>
-              <span class="skill-bar-pct">80%</span>
-            </div>
-            <div class="skill-bar-track">
-              <div class="skill-bar-fill blue" data-width="80"></div>
-            </div>
-          </div>
-          <div class="skill-bar-item">
-            <div class="skill-bar-header">
-              <span class="skill-bar-name">PHP</span>
-              <span class="skill-bar-pct">80%</span>
-            </div>
-            <div class="skill-bar-track">
-              <div class="skill-bar-fill blue" data-width="80"></div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Gestion -->
-      <div class="skill-card emerald reveal reveal-delay-2">
-        <div class="skill-icon emerald">📊</div>
-        <div class="skill-title">Gestion</div>
-        <div class="skill-desc">Compétences en comptabilité.</div>
-        <div class="tech-tags">
-          <span class="tag emerald">Comptabilité</span>
-        </div>
-        <div class="skill-bars">
-          <div class="skill-bar-item">
-            <div class="skill-bar-header">
-              <span class="skill-bar-name">Comptabilité</span>
-              <span class="skill-bar-pct">80%</span>
-            </div>
-            <div class="skill-bar-track">
-              <div class="skill-bar-fill emerald" data-width="80"></div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- PROJECTS -->
-<section id="projets">
-  <div class="section-wrap">
-    <div class="section-header reveal">
-      <div class="section-label">Mes réalisations</div>
-      <h2 class="section-title">Projets</h2>
-      <div class="section-divider"><div class="line"></div></div>
-    </div>
-    <div class="projects-grid">
-      <!-- Project 1 -->
-      <div class="project-card project-indigo reveal">
-        <div class="project-thumb" style="background: linear-gradient(135deg, #0f1729, #1a1f3a)">
-          <div class="project-thumb-bg"></div>
-          <div class="project-thumb-icon" style="color: var(--indigo)">🌐</div>
-          <div class="project-thumb-overlay">
-            <a
-              href="https://ittsuarl.site/"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="thumb-link"
-            >
-              Visiter le site →
+          <div class="ticket-body">
+            <h3>{{ project.name }}</h3>
+            <p>{{ project.description }}</p>
+            <ul class="chips chips-tint">
+              @for (tag of project.tags; track tag) {
+                <li>{{ tag }}</li>
+              }
+            </ul>
+            <a class="btn-visit" [href]="project.url" target="_blank" rel="noopener noreferrer">
+              Visiter {{ project.domain }}
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
             </a>
           </div>
-        </div>
-        <div class="project-body">
-          <div class="project-meta">
-            <span class="project-type" style="color: var(--indigo-light)">Site vitrine</span>
-            <span class="project-year">2025</span>
-          </div>
-          <div class="project-title">ITTsual — Site Vitrine</div>
-          <div class="project-desc">
-            Conception et développement du site officiel d'une entreprise sénégalaise de transit.
-            Présentation des services, interface responsive et mise en ligne complète.
-          </div>
-          <div class="project-tech">
-            <span class="tag indigo">HTML / CSS</span>
-            <span class="tag indigo">JavaScript</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Project 2 -->
-      <div class="project-card project-blue reveal reveal-delay-1">
-        <div class="project-thumb" style="background: linear-gradient(135deg, #0a1929, #0f2040)">
-          <div class="project-thumb-bg"></div>
-          <div class="project-thumb-icon" style="color: var(--blue)">🤝</div>
-          <!-- Badge En cours -->
-          <div class="wip-badge">
-            <span class="wip-dot"></span>
-            En cours
-          </div>
-          <div class="project-thumb-overlay">
-            <span class="thumb-link" style="cursor: default; opacity: 0.8"
-              >🚧 En développement</span
-            >
-          </div>
-        </div>
-        <div class="project-body">
-          <div class="project-meta">
-            <span class="project-type" style="color: #60a5fa">Site associatif</span>
-            <span class="project-year">2026</span>
-          </div>
-          <div class="project-title">Aicha Charity</div>
-          <div class="project-desc">
-            Site web pour une association à but non lucratif. Présentation des actions, collecte de
-            dons et gestion des membres. Projet en cours de développement.
-          </div>
-          <div class="project-tech">
-            <span class="tag blue">HTML / CSS</span>
-            <span class="tag blue">JavaScript</span>
-            <span class="tag blue">PHP</span>
-          </div>
-        </div>
-      </div>
+        </article>
+      }
     </div>
+  </section>
+
+  <a class="kanam kanam-end" href="#terminus">
+    <span class="kanam-line" aria-hidden="true"></span>
+    <span class="kanam-label">Fin du trajet</span>
+    <span class="kanam-line" aria-hidden="true"></span>
+  </a>
+</main>
+
+<footer id="terminus" class="terminus">
+  <div class="terminus-inner">
+    <p class="stop-num stop-num-light">Terminus · Arrêt 05</p>
+    <h2>Mayma arrêt !</h2>
+    <p class="terminus-text">
+      Vous êtes arrivé. Je suis actuellement ouvert aux opportunités de <strong>stage</strong>.
+      N'hésitez pas à me contacter pour discuter d'un projet ou d'une collaboration.
+    </p>
+    <ul class="contacts">
+      @for (contact of contacts; track contact.label) {
+        <li>
+          <a
+            [href]="contact.href"
+            [attr.target]="contact.external ? '_blank' : null"
+            [attr.rel]="contact.external ? 'noopener noreferrer' : null"
+          >
+            <span>{{ contact.label }}</span>
+            <strong>{{ contact.value }}</strong>
+          </a>
+        </li>
+      }
+    </ul>
+    <div class="paint paint-round" aria-hidden="true"></div>
+    <p class="credits">Built with Angular &amp; Tailwind • {{ year }} • Mamadou Diagne</p>
   </div>
-</section>
-
-<!-- CONTACT -->
-<section id="contact" style="padding: 80px 2rem 80px">
-  <div class="section-wrap">
-    <div class="section-header reveal">
-      <div class="section-label">Me contacter</div>
-      <h2 class="section-title">Travaillons ensemble</h2>
-      <div class="section-divider"><div class="line"></div></div>
-    </div>
-    <div class="contact-wrap reveal">
-      <div>
-        <div class="contact-title">Prenons<br />contact.</div>
-        <p class="contact-sub">
-          Je suis actuellement ouvert aux opportunités de <strong>stage pour 2026</strong>.
-          N'hésitez pas à me contacter pour discuter d'un projet ou d'une collaboration.
-        </p>
-        <div class="avail-chip">
-          <span class="pulse"></span>
-          Disponible pour un stage
-        </div>
-      </div>
-      <div class="contact-links">
-        <a href="mailto:diagnemoda@gmail.com" class="contact-link">
-          <div class="contact-link-icon mail">✉️</div>
-          <div>
-            <div class="contact-link-label">Email</div>
-            <div class="contact-link-value">diagnemoda@gmail.com</div>
-          </div>
-        </a>
-        <a
-          href="https://linkedin.com/in/ton-profil"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="contact-link"
-        >
-          <div class="contact-link-icon li">💼</div>
-          <div>
-            <div class="contact-link-label">LinkedIn</div>
-            <div class="contact-link-value">Mamadou Diagne</div>
-          </div>
-        </a>
-        <a
-          href="https://github.com/mdiagne1407"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="contact-link"
-        >
-          <div class="contact-link-icon gh">🐙</div>
-          <div>
-            <div class="contact-link-label">GitHub</div>
-            <div class="contact-link-value">mdiagne1407</div>
-          </div>
-        </a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- FOOTER -->
-<footer>
-  <p class="footer-text">Built with Angular &amp; Tailwind • 2026 • Mamadou Diagne</p>
 </footer>
